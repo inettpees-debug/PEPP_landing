@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PEPP - Personalplanung für den Einzelhandel</title>
+  <meta name="description" content="PEPP schreibt Deinen Dienstplan automatisch, fair, rechtskonform und für den Einzelhandel gemacht. Interesse?" />
+  <meta name="theme-color" content="#EB7556" />
+
+  <!-- Open Graph (social preview) -->
+  <meta property="og:title" content="PEPP - Personalplanung für den Einzelhandel" />
+  <meta property="og:description" content="Dienstpläne, die sich von selbst schreiben. Fair, rechtskonform, für kleine Teams im Einzelhandel." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="de_DE" />
+
+  <!-- Fonts: Fraunces (headlines) + DM Sans (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============ HEADER / NAV ============ -->
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a href="#top" class="wordmark" aria-label="PEPP — Startseite">
+        PEPP<span class="wordmark-dot" aria-hidden="true">.</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Hauptnavigation">
+        <a href="#funktionen">Funktionen</a>
+        <a href="#ablauf">Ablauf</a>
+        <a href="#ueber-mich">Über mich</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+
+      <a href="#kontakt" class="btn btn-primary nav-cta">Warteliste</a>
+
+      <button class="nav-toggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobile-nav">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+    </div>
+
+    <!-- Mobile nav drawer -->
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation" hidden>
+      <a href="#funktionen">Funktionen</a>
+      <a href="#ablauf">Ablauf</a>
+      <a href="#ueber-mich">Über mich</a>
+      <a href="#kontakt">Kontakt</a>
+      <a href="#kontakt" class="btn btn-primary mobile-nav-cta">Warteliste</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">Personalplanung für den Einzelhandel</p>
+          <h1 id="hero-title" class="hero-title">
+            Dienstpläne,<br />
+            die sich von <span class="hl">selbst schreiben</span>.
+          </h1>
+          <p class="hero-sub">
+            PEPP übernimmt die monatliche Dienstplanung für Dein Team.
+            Fair, rechtskonform und so einfach, dass Du wieder Zeit für
+            Dein Geschäft hast.
+          </p>
+          <div class="hero-actions">
+            <a href="#kontakt" class="btn btn-primary btn-lg">Auf Warteliste <span aria-hidden="true">→</span></a>
+            <a href="#ablauf" class="btn btn-ghost btn-lg">So funktioniert's</a>
+          </div>
+          <p class="hero-note">Bleibe jetzt auf dem Laufenden und hilf bei der Entscheidung, wo die Reise hingeht!</p>
+        </div>
+
+        <!-- CSS-only mock schedule card -->
+        <div class="hero-visual reveal" aria-hidden="true">
+          <div class="mock-card">
+            <div class="mock-header">
+              <span class="mock-dot"></span>
+              <span class="mock-title">November</span>
+            </div>
+            <div class="mock-grid">
+              <div class="mock-col">
+                <span class="mock-day">Mo</span>
+                <span class="chip chip-coral">Voll</span>
+                <span class="chip chip-cream">Nachm.</span>
+              </div>
+              <div class="mock-col">
+                <span class="mock-day">Di</span>
+                <span class="chip chip-cream">Flex</span>
+                <span class="chip chip-coral">Voll</span>
+              </div>
+              <div class="mock-col">
+                <span class="mock-day">Mi</span>
+                <span class="chip chip-muted">Urlaub</span>
+                <span class="chip chip-coral">Voll</span>
+              </div>
+              <div class="mock-col">
+                <span class="mock-day">Do</span>
+                <span class="chip chip-coral">Voll</span>
+                <span class="chip chip-cream">Nachm.</span>
+              </div>
+              <div class="mock-col">
+                <span class="mock-day">Fr</span>
+                <span class="chip chip-cream">Flex</span>
+                <span class="chip chip-coral">Voll</span>
+              </div>
+              <div class="mock-col mock-col-sat">
+                <span class="mock-day">Sa</span>
+                <span class="chip chip-coral">Samstag</span>
+                <span class="chip chip-muted">—</span>
+              </div>
+            </div>
+            <div class="mock-footer">
+              <span class="mock-stat"><strong>162 h</strong> geplant</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROBLEM / PAIN ============ -->
+    <section class="problem" aria-labelledby="problem-title">
+      <div class="container narrow reveal">
+        <p class="eyebrow">Das Problem</p>
+        <h2 id="problem-title" class="section-title">
+          Ein Monat Planung kostet Dich <span class="hl">Tage</span>, nicht Stunden.
+        </h2>
+        <p class="lede">
+          Urlaubs-Wünsche abgleichen, Überstunden im Blick behalten,
+          Stundengrenzen nicht überschreiten, unbeliebte Zeiten fair
+          verteilen… Und nebenbei das Geschäft am Laufen halten. Am Ende
+          bleiben Lücken, Frust und kaum Zeit für das, was wirklich zählt.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ FEATURES ============ -->
+    <section class="features" id="funktionen" aria-labelledby="features-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Funktionen</p>
+          <h2 id="features-title" class="section-title">
+            Alles, was <span class="hl">DU</span> brauchst.
+          </h2>
+          <p class="section-sub">Sechs Teile, die zusammen eine ganze Planung ergeben.</p>
+        </div>
+
+        <ul class="feature-grid">
+          <li class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">✨</div>
+            <h3 class="feature-title">Automatische Monatsplanung</h3>
+            <p class="feature-text">
+              PEPPs Algorithmus legt den ganzen Monat in vier Durchläufen
+              an. Von Regel-Schichten über Joker bis zur Notfall-Reserve.
+            </p>
+          </li>
+
+          <li class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">📱</div>
+            <h3 class="feature-title">Schicht immer dabei</h3>
+            <p class="feature-text">
+              Dein Team sieht die eigenen Dienste auf dem Handy. Mit
+              PDF- und Excel-Export für alle, die es schwarz auf weiß
+              wollen.
+            </p>
+          </li>
+
+          <li class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">🏖️</div>
+            <h3 class="feature-title">Wünsche &amp; Urlaub</h3>
+            <p class="feature-text">
+              Mitarbeitende tragen freie Tage selbst ein. PEPP erkennt
+              automatisch, ob ein Tag bezahlt wird. Ganz EFZG-konform.
+            </p>
+          </li>
+
+          <li class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">🔄</div>
+            <h3 class="feature-title">Tauschbörse</h3>
+            <p class="feature-text">
+              Schichten lassen sich zum Tausch freigeben. Du als Chef/in
+              stimmst mit einem Klick zu. Volle Kontrolle, kein Chaos.
+            </p>
+          </li>
+
+          <li class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">✅</div>
+            <h3 class="feature-title">Genehmigungs-Assistent</h3>
+            <p class="feature-text">
+              Krankmeldungen, Tausch- und Gleitzeit-Anfragen landen
+              gebündelt in einem Cockpit. So behältst Du immer den
+              Überblick.
+            </p>
+          </li>
+
+          <li class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">⚖️</div>
+            <h3 class="feature-title">Rechtskonform von Haus aus</h3>
+            <p class="feature-text">
+              Minijob-Kappe, Überstunden-Konto, Urlaubssperren und
+              bezahlter Urlaub, und mehr. PEPP rechnet es für Dich mit.
+            </p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ HOW IT WORKS ============ -->
+    <section class="how" id="ablauf" aria-labelledby="how-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">So funktioniert's</p>
+          <h2 id="how-title" class="section-title">In drei Schritten zum fertigen Plan.</h2>
+        </div>
+
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step-num" aria-hidden="true">01</span>
+            <h3 class="step-title">Muster hinterlegen</h3>
+            <p class="step-text">
+              Pro Mitarbeiter trägst Du einmal ein, welche Tage und
+              Schichten typisch sind. Inkl. Sonder-Regeln und Wochenstunden.
+            </p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num" aria-hidden="true">02</span>
+            <h3 class="step-title">Algorithmus plant</h3>
+            <p class="step-text">
+              Ein Klick und PEPP baut den nächsten Monat. Und das unter
+              Berücksichtigung von all dem, was Du sonst im Kopf behalten
+              musstest.
+            </p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num" aria-hidden="true">03</span>
+            <h3 class="step-title">Team sieht &amp; tauscht</h3>
+            <p class="step-text">
+              Du veröffentlichst den Plan. Das Team sieht sofort seine
+              Dienste. Und kommt mal was dazwischen, kannst Du locker
+              bleiben.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ WHO IT'S FOR ============ -->
+    <section class="audience" aria-labelledby="audience-title">
+      <div class="container narrow reveal">
+        <p class="eyebrow">Für wen</p>
+        <h2 id="audience-title" class="section-title">
+          Für kleine Teams, die <span class="hl">groß</span> organisiert sein wollen.
+        </h2>
+        <p class="lede">
+          PEPP entsteht für den Einzelhandel. Besonders für alle, mit
+          einem handfesten Team aus Vollzeit, Teilzeit und Minijob. Wenn
+          Dich die Planung jeden Monat aufs Neue beschäftigt, bist Du
+          hier richtig.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT YOU ============ -->
+    <section class="about" id="ueber-mich" aria-labelledby="about-title">
+      <div class="container about-grid reveal">
+        <!-- Portrait — Squoosh-optimiertes WebP (2611×2611, ~108 KB).
+             srcset bedient 1x und 2x aus derselben Datei (hohe Auflösung). -->
+        <picture>
+          <source type="image/webp" srcset="portrait.webp 1x, portrait.webp 2x">
+          <img class="about-photo" src="portrait.webp" alt="Inett Pees"
+               width="280" height="280" loading="lazy" decoding="async">
+        </picture>
+        <div class="about-copy">
+          <p class="eyebrow">Über mich</p>
+          <h2 id="about-title" class="section-title">
+            <span class="hl">Inett Pees</span> – Gründerin von PEPP
+          </h2>
+          <p class="about-bio">
+            Hi, ich baue gerade PEPP, um dem Einzelhandel etwas Arbeit
+            abzunehmen. Nachdem ich eigene Erfahrungen sammeln durfte,
+            wie anstrengend und zeitaufwendig so eine Personalplanung
+            sein kann, wollte ich helfen und diesen ganzen Aufwand am
+            besten komplett verschwinden lassen. Eine faire Planung ist
+            mir dabei besonders wichtig, um zu garantieren, dass am Ende
+            des Tages alle zufrieden sind.
+          </p>
+          <a class="about-contact" href="mailto:kontakt@pepp-pep.de">kontakt@pepp-pep.de</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WAITLIST + CONTACT FORM ============ -->
+    <section class="cta" id="kontakt" aria-labelledby="cta-title">
+      <div class="container cta-grid">
+        <div class="cta-copy reveal">
+          <p class="eyebrow eyebrow-light">Warteliste</p>
+          <h2 id="cta-title" class="section-title section-title-light">
+            Sicher Dir einen Platz im Pilot.
+          </h2>
+          <p class="cta-sub">
+            Das Pilot-Projekt ist in Arbeit. Trag Dich jetzt ein und
+            bleibe auf dem Laufenden. Keine Kosten, keine Verpflichtung.
+          </p>
+          <ul class="cta-bullets">
+            <li>Früher Zugang zum Projekt</li>
+            <li>Mitgestalten nach Deinen Bedürfnissen</li>
+            <li>Persönliches Set-up durch mich</li>
+          </ul>
+        </div>
+
+        <div class="form-card reveal">
+          <!--
+            FORM BACKEND: Formspree (default).
+            1. Erstelle ein kostenloses Formular unter https://formspree.io
+            2. Kopiere deine Form-ID (z. B. "xyzabcde") und ersetze sie unten:
+                 action="https://formspree.io/f/DEINE_FORM_ID"
+            Bis dahin ist die action ein Platzhalter. Siehe README.md für Tally als Alternative.
+          -->
+          <form id="waitlist-form" class="waitlist-form"
+                action="https://formspree.io/f/DEINE_FORM_ID"
+                method="POST" novalidate>
+            <div class="field">
+              <label for="wl-name">Name <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="wl-name" name="name" autocomplete="name" required
+                     aria-required="true" />
+              <span class="field-error" data-error-for="wl-name" role="alert"></span>
+            </div>
+
+            <div class="field">
+              <label for="wl-email">E-Mail <span class="req" aria-hidden="true">*</span></label>
+              <input type="email" id="wl-email" name="email" autocomplete="email" required
+                     aria-required="true" inputmode="email" />
+              <span class="field-error" data-error-for="wl-email" role="alert"></span>
+            </div>
+
+            <div class="field">
+              <label for="wl-business">Geschäft / Unternehmen <span class="opt">(optional)</span></label>
+              <input type="text" id="wl-business" name="geschaeft" autocomplete="organization" />
+            </div>
+
+            <div class="field">
+              <label for="wl-note">
+                Notiz <span class="opt">(optional)</span>
+                <span class="field-hint">Was beschäftigt Dich bei der Personalplanung?</span>
+              </label>
+              <textarea id="wl-note" name="notiz" rows="3"></textarea>
+            </div>
+
+            <div class="field field-check">
+              <input type="checkbox" id="wl-consent" name="consent" required aria-required="true" />
+              <label for="wl-consent" class="check-label">
+                Ich willige ein, dass meine Angaben zur Kontaktaufnahme
+                gespeichert werden. Mehr in der
+                <!-- TODO: verlinke hier deine Datenschutzerklärung -->
+                <a href="#" class="inline-link">Datenschutzerklärung</a>.
+                <span class="req" aria-hidden="true">*</span>
+              </label>
+              <span class="field-error" data-error-for="wl-consent" role="alert"></span>
+            </div>
+
+            <!-- Honeypot (light spam protection) -->
+            <input type="text" name="_honey" tabindex="-1" autocomplete="off"
+                   class="honeypot" aria-hidden="true" />
+
+            <button type="submit" class="btn btn-primary btn-block">
+              Auf Warteliste setzen <span aria-hidden="true">→</span>
+            </button>
+          </form>
+
+          <!-- Success state (shown after submit) -->
+          <div id="form-success" class="form-success" hidden role="status" aria-live="polite">
+            <div class="success-icon" aria-hidden="true">✓</div>
+            <h3>Danke! Du bist dabei.</h3>
+            <p>Ich melde mich bald persönlich bei Dir.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="#top" class="wordmark wordmark-footer" aria-label="PEPP — nach oben">
+        PEPP<span class="wordmark-dot" aria-hidden="true">.</span>
+      </a>
+      <p class="footer-tagline">Personalplanung für den Einzelhandel.</p>
+      <div class="footer-meta">
+        <span>&copy; <span id="year">2026</span> PEPP</span>
+        <!-- TODO: verlinke hier deine Datenschutzerklärung + Impressum -->
+        <a href="#" class="inline-link">Datenschutz</a>
+        <a href="#" class="inline-link">Impressum</a>
+        <span class="footer-made">Made by <span class="hl">Inett Pees</span></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
