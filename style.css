@@ -203,6 +203,15 @@ section { padding-block: clamp(var(--space-16), 10vw, 110px); }
 }
 
 /* =========================================================
+   TYPOGRAPHIC BALANCE (prevents orphaned line-end words)
+   Progressive enhancement — older browsers ignore gracefully.
+   ========================================================= */
+p, li, dd, blockquote { text-wrap: pretty; }
+h1, h2, h3, h4, h5, h6,
+.eyebrow, .hero-sub, .section-sub, .cta-sub, .hero-note,
+.feature-title, .step-title { text-wrap: balance; }
+
+/* =========================================================
    BUTTONS
    ========================================================= */
 .btn {
@@ -277,18 +286,26 @@ section { padding-block: clamp(var(--space-16), 10vw, 110px); }
   min-height: 68px;
 }
 
-/* CSS Wordmark */
+/* Logo (replaces CSS wordmark). Coral wordmark on transparent bg. */
 .wordmark {
-  font-family: var(--font-head);
-  font-weight: 700;
-  font-size: 1.6rem;
-  letter-spacing: -0.02em;
-  color: var(--color-text);
+  display: inline-flex;
+  align-items: center;
   text-decoration: none;
   margin-right: auto;
+  line-height: 0;
 }
-.wordmark:hover { text-decoration: none; color: var(--color-text); }
-.wordmark-dot { color: var(--color-primary); }
+.wordmark:hover { text-decoration: none; }
+.logo {
+  height: 30px;
+  width: auto;
+  max-width: 100%;
+  display: block;
+}
+/* Footer logo sits on dark — coral still reads well, slight brightness bump */
+.logo-footer {
+  height: 32px;
+  filter: brightness(1.05);
+}
 
 .nav-links {
   display: flex;
@@ -520,16 +537,24 @@ section { padding-block: clamp(var(--space-16), 10vw, 110px); }
   box-shadow: var(--shadow-md);
 }
 .feature-icon {
-  font-size: 1.9rem;
   width: 52px;
   height: 52px;
   display: flex;
   align-items: center;
   justify-content: center;
   background: var(--color-primary-soft);
+  color: var(--color-primary);
   border-radius: var(--radius);
   margin-bottom: var(--space-4);
 }
+/* Inline SVG icon utility — Lucide style, 1.5px stroke, inherits currentColor */
+.icon {
+  width: 28px;
+  height: 28px;
+  display: block;
+}
+.feature-icon .icon { width: 26px; height: 26px; }
+.success-icon .icon { width: 30px; height: 30px; }
 .feature-title { font-size: var(--text-h3); margin-bottom: 0.35em; }
 .feature-text {
   font-size: 0.97rem;
@@ -756,6 +781,177 @@ section { padding-block: clamp(var(--space-16), 10vw, 110px); }
 .form-success p { color: var(--color-text-muted); margin: 0; }
 
 /* =========================================================
+   PEPP-TALK CTA STRIP
+   ========================================================= */
+.talk-cta {
+  background: var(--color-surface-tint);
+  border-top: 1px solid var(--color-border);
+}
+.talk-cta-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+  flex-wrap: wrap;
+}
+.talk-cta-inner .eyebrow { margin-bottom: var(--space-3); }
+.talk-cta-inner .section-title { font-size: clamp(1.6rem, 3.5vw, 2.2rem); margin: 0 0 0.3em; }
+.talk-cta-sub {
+  color: var(--color-text-muted);
+  max-width: 52ch;
+  margin: 0;
+}
+.talk-cta .btn { flex-shrink: 0; }
+
+@media (max-width: 720px) {
+  .talk-cta-inner { flex-direction: column; align-items: flex-start; }
+  .talk-cta .btn { width: 100%; justify-content: center; }
+}
+
+/* =========================================================
+   BLOG (shared index + post styles)
+   ========================================================= */
+.blog-hero {
+  background: var(--color-surface-alt);
+  padding-top: clamp(var(--space-16), 8vw, var(--space-20));
+  padding-bottom: clamp(var(--space-10), 6vw, var(--space-12));
+}
+.blog-hero .container { max-width: var(--maxw-narrow); }
+.blog-title {
+  font-size: var(--text-hero);
+  margin-bottom: 0.3em;
+}
+.blog-lead {
+  font-size: var(--text-lead);
+  color: var(--color-text-muted);
+  max-width: 56ch;
+}
+
+.post-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  max-width: var(--maxw-narrow);
+  margin-inline: auto;
+}
+.post-card {
+  display: block;
+  padding: var(--space-6);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  text-decoration: none;
+  transition: transform var(--dur) var(--ease),
+              border-color var(--dur) var(--ease),
+              box-shadow var(--dur) var(--ease);
+}
+.post-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-border-hover);
+  box-shadow: var(--shadow-md);
+  text-decoration: none;
+}
+.post-meta {
+  font-size: var(--text-xs);
+  color: var(--color-text-faint);
+  letter-spacing: 0.04em;
+  margin-bottom: var(--space-2);
+}
+.post-meta-sep { margin-inline: 0.5em; opacity: 0.6; }
+.post-card-title {
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  color: var(--color-text);
+  margin: 0 0 var(--space-2);
+}
+.post-card-excerpt {
+  color: var(--color-text-muted);
+  font-size: 1rem;
+  margin: 0 0 var(--space-3);
+}
+.post-card-readmore {
+  color: var(--color-primary);
+  font-weight: 700;
+  font-size: var(--text-small);
+}
+
+/* Single post page */
+.post-page article {
+  max-width: var(--maxw-narrow);
+  margin-inline: auto;
+}
+.post-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+  font-weight: 600;
+  text-decoration: none;
+  margin-bottom: var(--space-6);
+}
+.post-back:hover { color: var(--color-primary); }
+.post-header { margin-bottom: var(--space-8); }
+.post-header h1 {
+  font-size: clamp(2rem, 4.5vw, 2.8rem);
+  margin-bottom: var(--space-3);
+}
+.post-body {
+  font-size: 1.1rem;
+  line-height: 1.75;
+  color: var(--color-text);
+}
+.post-body h2 {
+  font-size: 1.6rem;
+  margin-top: 2em;
+  margin-bottom: 0.5em;
+}
+.post-body h3 {
+  font-size: 1.3rem;
+  margin-top: 1.6em;
+  margin-bottom: 0.4em;
+}
+.post-body p { margin-bottom: 1.2em; }
+.post-body ul, .post-body ol { margin: 0 0 1.2em; padding-left: 1.5em; }
+.post-body li { margin-bottom: 0.5em; }
+.post-body blockquote {
+  margin: 1.6em 0;
+  padding: var(--space-3) var(--space-5);
+  border-left: 3px solid var(--color-primary);
+  background: var(--color-surface-alt);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+.post-body code {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 0.9em;
+  background: var(--color-surface-alt);
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+}
+.post-body a { color: var(--color-primary); text-decoration: underline; text-underline-offset: 2px; }
+.post-body img { border-radius: var(--radius); margin: 1.6em 0; }
+.post-footer {
+  margin-top: var(--space-12);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-border);
+}
+
+/* Loading + error states for client-side markdown render */
+.render-state {
+  text-align: center;
+  padding: var(--space-12) var(--space-4);
+  color: var(--color-text-muted);
+}
+.render-state.is-error { color: var(--color-error); }
+
+/* =========================================================
    FOOTER
    ========================================================= */
 .site-footer {
@@ -770,8 +966,8 @@ section { padding-block: clamp(var(--space-16), 10vw, 110px); }
   text-align: center;
   gap: var(--space-3);
 }
-.wordmark-footer { color: var(--white); margin: 0; font-size: 1.4rem; }
-.wordmark-footer:hover { color: var(--white); }
+.wordmark-footer { margin: 0; }
+.wordmark-footer:hover { opacity: 0.85; }
 .footer-tagline { margin: 0; font-size: 0.95rem; }
 .footer-meta {
   display: flex;
