@@ -6,7 +6,7 @@
   <title>PEPP - Personalplanung für den Einzelhandel</title>
   <meta name="description" content="PEPP schreibt Deinen Dienstplan automatisch, fair, rechtskonform und für den Einzelhandel gemacht. Interesse?" />
   <meta name="theme-color" content="#EB7556" />
- 
+
   <!-- Open Graph (social preview) -->
   <meta property="og:title" content="PEPP - Personalplanung für den Einzelhandel" />
   <meta property="og:description" content="Dienstpläne, die sich von selbst schreiben. Fair, rechtskonform, für kleine Teams im Einzelhandel." />
@@ -19,6 +19,9 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="style.css" />
+
+  <!-- Favicon: inline SVG, coral sparkles mark -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23EB7556' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z'/%3E%3C/svg%3E" />
 </head>
 <body>
 
@@ -26,13 +29,14 @@
   <header class="site-header" id="top">
     <div class="container nav-inner">
       <a href="#top" class="wordmark" aria-label="PEPP — Startseite">
-        PEPP<span class="wordmark-dot" aria-hidden="true">.</span>
+        <img class="logo" src="logo.webp" alt="PEPP" width="1700" height="446" loading="eager" decoding="async">
       </a>
 
       <nav class="nav-links" aria-label="Hauptnavigation">
         <a href="#funktionen">Funktionen</a>
         <a href="#ablauf">Ablauf</a>
         <a href="#ueber-mich">Über mich</a>
+        <a href="blog.html">PEPP-talk</a>
         <a href="#kontakt">Kontakt</a>
       </nav>
 
@@ -50,6 +54,7 @@
       <a href="#funktionen">Funktionen</a>
       <a href="#ablauf">Ablauf</a>
       <a href="#ueber-mich">Über mich</a>
+      <a href="blog.html">PEPP-talk</a>
       <a href="#kontakt">Kontakt</a>
       <a href="#kontakt" class="btn btn-primary mobile-nav-cta">Warteliste</a>
     </nav>
@@ -154,7 +159,9 @@
 
         <ul class="feature-grid">
           <li class="feature-card reveal">
-            <div class="feature-icon" aria-hidden="true">✨</div>
+            <div class="feature-icon" aria-hidden="true">
+              <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></svg>
+            </div>
             <h3 class="feature-title">Automatische Monatsplanung</h3>
             <p class="feature-text">
               PEPPs Algorithmus legt den ganzen Monat in vier Durchläufen
@@ -163,7 +170,9 @@
           </li>
 
           <li class="feature-card reveal">
-            <div class="feature-icon" aria-hidden="true">📱</div>
+            <div class="feature-icon" aria-hidden="true">
+              <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
+            </div>
             <h3 class="feature-title">Schicht immer dabei</h3>
             <p class="feature-text">
               Dein Team sieht die eigenen Dienste auf dem Handy. Mit
@@ -173,7 +182,9 @@
           </li>
 
           <li class="feature-card reveal">
-            <div class="feature-icon" aria-hidden="true">🏖️</div>
+            <div class="feature-icon" aria-hidden="true">
+              <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V17"/><path d="M12 7a2.5 2.5 0 0 0 0 5 2.5 2.5 0 0 0 0-5"/><path d="M5 20a7 7 0 0 1 14 0"/><path d="M3 14c1.5-1.5 3-1.5 4.5 0"/><path d="M16.5 14c1.5-1.5 3-1.5 4.5 0"/><path d="M3 9c1.5-1.5 3-1.5 4.5 0"/><path d="M16.5 9c1.5-1.5 3-1.5 4.5 0"/></svg>
+            </div>
             <h3 class="feature-title">Wünsche &amp; Urlaub</h3>
             <p class="feature-text">
               Mitarbeitende tragen freie Tage selbst ein. PEPP erkennt
@@ -182,7 +193,9 @@
           </li>
 
           <li class="feature-card reveal">
-            <div class="feature-icon" aria-hidden="true">🔄</div>
+            <div class="feature-icon" aria-hidden="true">
+              <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+            </div>
             <h3 class="feature-title">Tauschbörse</h3>
             <p class="feature-text">
               Schichten lassen sich zum Tausch freigeben. Du als Chef/in
@@ -191,7 +204,9 @@
           </li>
 
           <li class="feature-card reveal">
-            <div class="feature-icon" aria-hidden="true">✅</div>
+            <div class="feature-icon" aria-hidden="true">
+              <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg>
+            </div>
             <h3 class="feature-title">Genehmigungs-Assistent</h3>
             <p class="feature-text">
               Krankmeldungen, Tausch- und Gleitzeit-Anfragen landen
@@ -201,7 +216,9 @@
           </li>
 
           <li class="feature-card reveal">
-            <div class="feature-icon" aria-hidden="true">⚖️</div>
+            <div class="feature-icon" aria-hidden="true">
+              <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>
+            </div>
             <h3 class="feature-title">Rechtskonform von Haus aus</h3>
             <p class="feature-text">
               Minijob-Kappe, Überstunden-Konto, Urlaubssperren und
@@ -216,7 +233,7 @@
     <section class="how" id="ablauf" aria-labelledby="how-title">
       <div class="container">
         <div class="section-head reveal">
-          <p class="eyebrow">Der Ablauf</p>
+          <p class="eyebrow">So funktioniert's</p>
           <h2 id="how-title" class="section-title">In drei Schritten zum fertigen Plan.</h2>
         </div>
 
@@ -254,7 +271,7 @@
     <!-- ============ WHO IT'S FOR ============ -->
     <section class="audience" aria-labelledby="audience-title">
       <div class="container narrow reveal">
-        <p class="eyebrow"></p>
+        <p class="eyebrow">Für wen</p>
         <h2 id="audience-title" class="section-title">
           Für kleine Teams, die <span class="hl">groß</span> organisiert sein wollen.
         </h2>
@@ -316,8 +333,15 @@
         </div>
 
         <div class="form-card reveal">
+          <!--
+            FORM BACKEND: Formspree (default).
+            1. Erstelle ein kostenloses Formular unter https://formspree.io
+            2. Kopiere deine Form-ID (z. B. "xyzabcde") und ersetze sie unten:
+                 action="https://formspree.io/f/DEINE_FORM_ID"
+            Bis dahin ist die action ein Platzhalter. Siehe README.md für Tally als Alternative.
+          -->
           <form id="waitlist-form" class="waitlist-form"
-                action="https://formspree.io/f/xlgqwqoj"
+                action="https://formspree.io/f/DEINE_FORM_ID"
                 method="POST" novalidate>
             <div class="field">
               <label for="wl-name">Name <span class="req" aria-hidden="true">*</span></label>
@@ -351,8 +375,7 @@
               <label for="wl-consent" class="check-label">
                 Ich willige ein, dass meine Angaben zur Kontaktaufnahme
                 gespeichert werden. Mehr in der
-                <!-- TODO: verlinke hier deine Datenschutzerklärung -->
-                <a href="#" class="inline-link">Datenschutzerklärung</a>.
+                <a href="datenschutz.html" class="inline-link">Datenschutzerklärung</a>.
                 <span class="req" aria-hidden="true">*</span>
               </label>
               <span class="field-error" data-error-for="wl-consent" role="alert"></span>
@@ -369,11 +392,32 @@
 
           <!-- Success state (shown after submit) -->
           <div id="form-success" class="form-success" hidden role="status" aria-live="polite">
-            <div class="success-icon" aria-hidden="true">✓</div>
+            <div class="success-icon" aria-hidden="true">
+              <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg>
+            </div>
             <h3>Danke! Du bist dabei.</h3>
             <p>Ich melde mich bald persönlich bei Dir.</p>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- ============ PEPP-TALK CTA STRIP ============ -->
+    <section class="talk-cta" aria-labelledby="talk-cta-title">
+      <div class="container talk-cta-inner reveal">
+        <div>
+          <p class="eyebrow">PEPP-talk</p>
+          <h2 id="talk-cta-title" class="section-title">
+            Gedanken zur <span class="hl">Personalplanung</span>.
+          </h2>
+          <p class="talk-cta-sub">
+            Hintergründe, Erfahrungen aus dem Einzelhandel und Einblicke
+            in die Entwicklung von PEPP — im Blog und im Newsletter.
+          </p>
+        </div>
+        <a href="blog.html" class="btn btn-primary btn-lg">
+          Lies den PEPP-talk <span aria-hidden="true">→</span>
+        </a>
       </div>
     </section>
 
@@ -383,13 +427,13 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <a href="#top" class="wordmark wordmark-footer" aria-label="PEPP — nach oben">
-        PEPP<span class="wordmark-dot" aria-hidden="true">.</span>
+        <img class="logo logo-footer" src="logo.webp" alt="PEPP" width="1700" height="446" loading="lazy" decoding="async">
       </a>
       <p class="footer-tagline">Personalplanung für den Einzelhandel.</p>
       <div class="footer-meta">
         <span>&copy; <span id="year">2026</span> PEPP</span>
-        <a href="#" class="inline-link">datenschutz.html</a>
-        <a href="#" class="inline-link">impressum.html</a>
+        <a href="datenschutz.html" class="inline-link">Datenschutz</a>
+        <a href="impressum.html" class="inline-link">Impressum</a>
         <span class="footer-made">Made by <span class="hl">Inett Pees</span></span>
       </div>
     </div>

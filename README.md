@@ -71,24 +71,20 @@ etwas anders aus als der Rest der Seite.
 
 ## 3. Persönliche Inhalte eintragen (`TODO`s)
 
-Die Seite hat bewusst Platzhalter. Diese Stellen musst du ausfüllen.
-Suche in `index.html` nach `TODO` — es sind diese vier verbleibenden:
+Alle Platzhalter sind ausgefüllt. Aktuell verbleibt nur noch eines:
 
-| # | Ort in `index.html` | Was du einträgst |
+| # | Ort | Status |
 |---|---|---|
-| 1 | **Über mich** — `<span class="hl">Dein Name</span>` | Dein Name (kommt auch im Footer unter „Made by" vor). |
-| 2 | **Über mich** — `about-bio` | 2–3 Sätze über dich und warum du PEPP baust. |
-| 3 | **Über mich** + **Footer** — `dein-name@example.com` | Deine Kontakt-E-Mail (`mailto:` anpassen). |
-| 4 | **Footer / Datenschutz-Link** — `href="#"` bei „Datenschutzerklärung" und „Impressum" | Verlinke hier deine echten Datenschutz- und Impressum-Seiten. **Pflicht**, sobald die Seite öffentlich ist. |
+| 1 | **Über mich** — Name, Bio, E-Mail | ✅ ausgefüllt |
+| 2 | **Portrait** (`portrait.webp`) | ✅ verdrahtet |
+| 3 | **Logo** (`logo.webp`) | ✅ verdrahtet (aus Canva-Export, Weiß entfernt) |
+| 4 | **Datenschutz- & Impressum-Links** | ✅ verlinkt auf `datenschutz.html` / `impressum.html` |
+| 5 | **Formular-Backend** (`DEINE_FORM_ID`) | ⏳ siehe Punkt 2 — Formspree-ID eintragen |
 
-Außerdem stehen „Dein Name" zweimal (Über-mich-Headline + Footer
-„Made by") und die Formular-`DEINE_FORM_ID` (siehe Punkt 2).
-
-> ✅ **Portrait ist bereits verdrahtet** — dein Squoosh-exportiertes
-> `portrait.webp` (2611×2611, ~108 KB) wird in der Über-mich-Sektion
-> angezeigt. Falls du das Bild später austauschen willst: einfach
-> neue Datei unter demselben Namen `portrait.webp` in diesen Ordner
-> legen — die Seite übernimmt sie automatisch.
+> ⚠️ Achtung: `datenschutz.html` und `impressum.html` müssen als
+> echte Dateien neben `index.html` liegen. Sie sind aktuell nur auf
+> GitHub vorhanden, nicht lokal. Stell sicher, dass sie im selben
+> Ordner wie der Rest der Seite deployed werden.
 
 > Tipp: Ersetze alle „Dein Name"-Vorkommen über Suchen & Ersetzen
 > deines Editors in einem Rutsch.
@@ -198,6 +194,99 @@ Footer), ist das ein ~10-Minuten-Einbau. Empfohlenes Muster:
 
 Platzhalter ist nicht eingebaut — sag einfach Bescheid, wenn du
 das Video hast, dann wire ich es ein.
+
+---
+
+## 5. PEPP-talk — Blog & Newsletter
+
+Das Blog lebt in `blog.html` (Übersicht) und `post.html` (Einzelbeitrag).
+Beiträge sind einfache Markdown-Dateien (`.md`) im Ordner `posts/`.
+Beim Laden der Seiten wird `posts/manifest.json` gelesen und der
+passende Markdown-Text über `marked.js` (via CDN) gerendert.
+
+**Struktur:**
+```
+pepp-landing/
+├── blog.html              # Übersichtsseite
+├── post.html              # Einzelbeitrag-Template (liest ?slug=…)
+└── posts/
+    ├── manifest.json      # Liste aller Beiträge (Titel, Datum, …)
+    └── <slug>.md          # je Beitrag eine Datei
+```
+
+### Einen neuen Beitrag schreiben (3 Schritte)
+
+**1. Markdown-Datei anlegen** — z. B. `posts/mein-erster-monat.md`:
+
+```markdown
+---
+title: Mein erster Monat mit PEPP
+date: 2026-08-15
+excerpt: Was ich gelernt habe, seit ich PEPP im Test betreibe.
+---
+
+Hier schreibst Du deinen Text. **Fett**, *kursiv*, [Links](https://…),
+Listen, Zitate und Überschriften funktionieren wie gewohnt.
+
+## Eine Zwischenüberschrift
+
+Mehr Text…
+```
+
+> Der Teil zwischen den `---` heißt „Frontmatter" und enthält Titel,
+> Datum (Format `YYYY-MM-DD`) und einen kurzen Teaser-Text.
+
+**2. In `posts/manifest.json` eintragen** — füge einen neuen Block
+im Array hinzu (Komma nach dem vorherigen Eintrag nicht vergessen):
+
+```json
+[
+  {
+    "slug": "willkommen-bei-pepp-talk",
+    "title": "Willkommen bei PEPP-talk",
+    "date": "2026-07-23",
+    "excerpt": "Worum es hier geht …",
+    "readingTime": 2
+  },
+  {
+    "slug": "mein-erster-monat",
+    "title": "Mein erster Monat mit PEPP",
+    "date": "2026-08-15",
+    "excerpt": "Was ich gelernt habe …",
+    "readingTime": 4
+  }
+]
+```
+
+> `slug` muss exakt zum Dateinamen passen (ohne `.md`).
+> `readingTime` ist optional (ganze Minuten).
+
+**3. Pushen / deployen** — fertig. Der Beitrag erscheint automatisch
+auf der Blog-Übersicht und ist unter `post.html?slug=mein-erster-monat`
+verfügbar.
+
+### Tipp: Newsletter spiegeln
+Schreibst Du eine Newsletter-Ausgabe, speichere den Inhalt einfach
+zusätzlich als `.md` und trägt ihn ins Manifest ein. So sind Blog
+und Newsletter automatisch synchron — kein Doppelpflegeaufwand.
+
+---
+
+## 6. Logo & Favicon
+
+- **Logo:** `logo.webp` (1700×446, ~7 KB) — Korall-Wortmark mit
+  transparentem Hintergrund. Erzeugt aus dem Canva-Export
+  (`PEPP-logo/3.png`), indem der weiße Hintergrund entfernt und
+  das Wortzeichen auf seinen Rand beschnitten wurde.
+  Eingebunden im Header (`.logo`) und Footer (`.logo-footer`).
+- **Favicon:** inline SVG (Lucide „sparkles" in Korall), kein
+  extra Datei nötig. Taucht im Browser-Tab auf.
+
+**Logo später austauschen:** Neue Datei als `logo.webp` in diesen
+Ordner legen — die Seite übernimmt sie automatisch. Ideal wäre ein
+transparenter SVG-Export aus Canva (Download → SVG). Für SVG müsste
+das `<img src="logo.webp">` durch `<img src="logo.svg">` ersetzt
+werden — sag Bescheid, dann mache ich das.
 
 ---
 
