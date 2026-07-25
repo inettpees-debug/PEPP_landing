@@ -332,15 +332,16 @@
           </ul>
         </div>
 
-        <div class="form-card reveal">
-          <form id="waitlist-form" class="waitlist-form"
-            action="https://assets.mailerlite.com/jsonp/2532054/forms/193914236191114985/subscribe" data-code="" method="post" target="_blank">
-            <div class="field">
-              <label for="wl-name">Name <span class="req" aria-hidden="true">*</span></label>
-              <input type="text" id="wl-name" name="name" autocomplete="name" required
-                     aria-required="true" />
-              <span class="field-error" data-error-for="wl-name" role="alert"></span>
-            </div>
+<div class="form-card reveal">
+  <form id="waitlist-form" class="waitlist-form" action="https://assets.mailerlite.com/jsonp/2532054/forms/193914236191114985/subscribe" method="post" target="_blank">
+    
+    <!-- Namensfeld -->
+    <div class="field">
+      <label for="wl-name">Name <span class="req" aria-hidden="true">*</span></label>
+      <!-- Wichtig: name="fields[name]" -->
+      <input type="text" id="wl-name" name="fields[name]" autocomplete="name" required aria-required="true" />
+      <span class="field-error" data-error-for="wl-name" role="alert"></span>
+    </div>
 
             <div class="field">
               <label for="wl-email">E-Mail <span class="req" aria-hidden="true">*</span></label>
@@ -348,6 +349,9 @@
                      aria-required="true" inputmode="email" />
               <span class="field-error" data-error-for="wl-email" role="alert"></span>
             </div>
+        
+          <input type="hidden" name="ml-submit" value="1">
+          <input type="hidden" name="anticsrf" value="true">
 
             <div class="field">
               <label for="wl-business">Geschäft / Unternehmen <span class="opt">(optional)</span></label>
