@@ -22,6 +22,15 @@
 
   <!-- Favicon: inline SVG, coral sparkles mark -->
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23EB7556' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z'/%3E%3C/svg%3E" />
+
+  <!-- MailerLite Universal — lädt das offizielle JS, das das Wartelisten-Formular rendert -->
+  <script>
+    (function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[])
+    .push(arguments);},l=d.createElement(e),l.async=1,l.src=u,
+    n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})
+    (window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');
+    ml('account', '2532054');
+  </script>
 </head>
 <body>
 
@@ -334,75 +343,14 @@
 
 <div class="form-card reveal">
   <!--
-    FORM BACKEND: MailerLite (Warteliste + automatischer Versand).
-    WICHTIG: Der Endpunkt ist landing.mailerlite.com/webforms/submit/…
-    (NICHT assets.mailerlite.com/jsonp/… — das ist MailerLites internes
-    JSONP, das aus dem Browser via fetch an CORS scheitert).
-    Die Felder nutzen das Bracket-Format fields[email], fields[name], …
-    damit das Formular auch ohne JavaScript korrekt absendet.
+    FORM BACKEND: MailerLite (offizielle Embed-Lösung).
+    Das Universal-JS im <head> rendert hier automatisch das Formular.
+    Felder, Consent, Success-Message und Auto-Reply werden komplett in
+    MailerLite gepflegt (siehe newsletter/mailerlite-setup.md).
+    Das PEPP-Styling wird über die .ml-form-* Klassen in style.css
+    überschrieben, damit das Formular zur Marke passt.
   -->
-  <form id="waitlist-form" class="waitlist-form"
-        action="https://landing.mailerlite.com/webforms/submit/193914236191114985"
-        method="POST" novalidate>
-
-    <div class="field">
-      <label for="wl-name">Name <span class="req" aria-hidden="true">*</span></label>
-      <input type="text" id="wl-name" name="fields[name]" autocomplete="name" required aria-required="true" />
-      <span class="field-error" data-error-for="wl-name" role="alert"></span>
-    </div>
-
-    <div class="field">
-      <label for="wl-email">E-Mail <span class="req" aria-hidden="true">*</span></label>
-      <input type="email" id="wl-email" name="fields[email]" autocomplete="email" required
-             aria-required="true" inputmode="email" />
-      <span class="field-error" data-error-for="wl-email" role="alert"></span>
-    </div>
-
-    <div class="field">
-      <label for="wl-business">Geschäft / Unternehmen <span class="opt">(optional)</span></label>
-      <input type="text" id="wl-business" name="fields[geschaeft]" autocomplete="organization" />
-    </div>
-
-    <div class="field">
-      <label for="wl-note">
-        Notiz <span class="opt">(optional)</span>
-        <span class="field-hint">Was beschäftigt Dich bei der Personalplanung?</span>
-      </label>
-      <textarea id="wl-note" name="fields[notiz]" rows="3"></textarea>
-    </div>
-
-    <div class="field field-check">
-      <input type="checkbox" id="wl-consent" name="consent" required aria-required="true" />
-      <label for="wl-consent" class="check-label">
-        Ich willige ein, dass meine Angaben gespeichert und ich per
-        E-Mail über PEPP und den Pilot informiert werde. Abmeldung
-        jederzeit möglich. Mehr in der
-        <a href="datenschutz.html" class="inline-link">Datenschutzerklärung</a>.
-        <span class="req" aria-hidden="true">*</span>
-      </label>
-      <span class="field-error" data-error-for="wl-consent" role="alert"></span>
-    </div>
-
-    <!-- MailerLite benötigt dieses Hidden-Flag für Webform-Submits -->
-    <input type="hidden" name="ml-submit" value="1" />
-
-    <!-- Honeypot (light spam protection) -->
-    <input type="text" name="_honey" tabindex="-1" autocomplete="off"
-           class="honeypot" aria-hidden="true" />
-
-    <button type="submit" class="btn btn-primary btn-block">
-      Auf Warteliste setzen <span aria-hidden="true">→</span>
-    </button>
-  </form>
-
-  <!-- Success state (shown after submit) -->
-  <div id="form-success" class="form-success" hidden role="status" aria-live="polite">
-    <div class="success-icon" aria-hidden="true">
-      <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg>
-    </div>
-    <h3>Danke! Du bist dabei.</h3>
-    <p>Ich melde mich bald persönlich bei Dir.</p>
-  </div>
+  <div class="ml-embedded" data-form="56gXXe"></div>
 </div>
       </div>
     </section>
