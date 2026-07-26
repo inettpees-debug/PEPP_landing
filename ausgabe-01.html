@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="de" xmlns="http://www.w3.org/1999/xhtml">
+<!--
+  PEPP-talk · Ausgabe 01 — MailerLite Campaign
+  ============================================
+  Zweck: Import in MailerLite (Campaigns → New → "Import HTML").
+  Die Bilder werden von der Live-Site geladen ( absolute URLs ).
+  Schriften: MailerLite erlaubt Google-Fonts via <link> im <head>;
+            die Inline-Styles nutzen als Fallback Georgia / system-sans.
+
+  WICHTIG vor dem Versand:
+   - Absender-Domain "pepp-pep.de" in MailerLite verifizieren.
+   - Empängergruppe "Warteliste" auswählen.
+   - Versandzeit planen (z. B. Werktag 09:00).
+
+  Platzhalter, die MailerLite automatisch ersetzt:
+   {{$email}}   {{$name}}   {{$unsubscribe}}   {{$company}}
+  (nur nutzen, wenn die Felder in MailerLite angelegt sind).
+-->
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>PEPP-talk · Ausgabe 01 — Wie PEPP entstand</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet" />
+
+  <!-- ====== DARK MODE: PEPP-Branding ist auf HELL optimiert ======
+       Drei-Schichten-Verteidigung:
+       1) Meta-Tags sagen dem Client: bitte NICHT invertieren (Apple/iOS).
+       2) color-scheme-Eigenschaft reforciert das auf CSS-Ebene.
+       3) @media-Block als Rückversicherung: falls trotzdem invertiert wird,
+          setzen wir die Marken-Farben mit !important neu durch. -->
+  <meta name="color-scheme" content="light" />
+  <meta name="supported-color-schemes" content="light" />
+  <style type="text/css">
+    html, body { color-scheme: light; }
+    @media (prefers-color-scheme: dark) {
+      body      { background-color: #FFFBE0 !important; color: #2B2929 !important; }
+      .nl-page  { background-color: #FFFBE0 !important; }
+      .nl-card  { background-color: #FFFFFF !important; }
+      .nl-coral { background-color: #FFF1EC !important; }
+    }
+
+    /* ====== RESPONSIVE (Handy ≤ 600px) ======
+       Direkt-Kind-Selektor (>) trifft NUR die Inhalts-Zellen der
+       Hauptkarte, nicht die verschachtelten Stat-/Callout-Zellen.
+       So werden die Seitenränder auf dem Handy schmaler, ohne die
+       inneren Boxen zu verändern. */
+    @media (max-width: 600px) {
+      .nl-shell { width: 100% !important; max-width: 100% !important; }
+      /* Seitenränder von 40px auf 22px reduzieren */
+      table.nl-card > tbody > tr > td {
+        padding-left: 22px !important;
+        padding-right: 22px !important;
+      }
+      /* Headline schrumpfen, damit sie nicht überläuft */
+      .nl-h1 { font-size: 25px !important; line-height: 1.15 !important; }
+      .nl-h2 { font-size: 21px !important; }
+      /* Stat-Reihe: 3 Spalten → untereinander stapeln */
+      .nl-stat-td {
+        display: block !important;
+        width: 100% !important;
+        padding: 0 0 12px 0 !important;
+      }
+      .nl-stat-td:last-child { padding-bottom: 0 !important; }
+      /* Porträt-Karte: Bild + Text → untereinander stapeln */
+      .nl-portrait-img,
+      .nl-portrait-txt {
+        display: block !important;
+        width: 100% !important;
+      }
+      .nl-portrait-img { padding: 20px 0 4px 0 !important; }
+      .nl-portrait-txt { padding: 0 0 20px 0 !important; text-align: center !important; }
+      .nl-portrait-txt p { text-align: center !important; }
+      /* CTA-Button volle Breite */
+      .nl-cta-btn { width: 100% !important; box-sizing: border-box !important; }
+      .nl-cta-btn a { display: block !important; width: auto !important; }
+    }
+  </style>
+</head>
+
+<!-- ====== BODY ====== -->
+<body style="margin:0; padding:0; background-color:#FFFBE0; font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; color:#2B2929; -webkit-font-smoothing:antialiased;">
+
+  <!-- Vorschau-Text (im Postfach sichtbar) -->
+  <div style="display:none; max-height:0; overflow:hidden; mso-hide:all;">
+    Schön, dass Du da bist — ein Danke, die Idee hinter PEPP und ein Blick auf das, was kommt.
+  </div>
+
+  <!-- ====== ÄUSSERER RAHMEN (cream background) ====== -->
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="nl-page" style="background-color:#FFFBE0;">
+    <tr>
+      <td align="center" style="padding:32px 16px;">
+
+        <!-- ====== MAIN CARD 600px ====== -->
+        <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" class="nl-card nl-shell" style="width:600px; max-width:600px; background-color:#FFFFFF; border-radius:20px; box-shadow:0 20px 50px rgba(43,41,41,0.12); overflow:hidden;">
+
+          <!-- ====== LOGO-KOPF ====== -->
+          <tr>
+            <td align="center" style="padding:36px 40px 24px;">
+              <img src="https://pepp-landing.netlify.app/logo.webp"
+                   alt="PEPP"
+                   width="150"
+                   style="display:block; width:150px; max-width:100%; height:auto; border:0;" />
+            </td>
+          </tr>
+
+          <!-- ====== EYEBROW ====== -->
+          <tr>
+            <td style="padding:0 40px 8px;">
+              <p style="margin:0; font-size:12px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#EB7556;">
+                PEPP-talk · Ausgabe 01
+              </p>
+            </td>
+          </tr>
+
+          <!-- ====== HEADLINE ====== -->
+          <tr>
+            <td style="padding:0 40px 28px;">
+              <h1 class="nl-h1" style="margin:0; font-family:'Fraunces',Georgia,'Times New Roman',serif; font-weight:600; font-size:34px; line-height:1.1; letter-spacing:-0.015em; color:#2B2929;">
+                Danke, dass Du von Anfang an dabei bist.
+              </h1>
+            </td>
+          </tr>
+
+          <!-- ====== BODY-TEXT ====== -->
+          <tr>
+            <td style="padding:0 40px 20px;">
+              <p style="margin:0 0 16px; font-size:16px; line-height:1.7; color:#2B2929;">
+                Schön, dass Du da bist. Dass Du Dir die Zeit nimmst, diese Zeilen zu
+                lesen, bedeutet mir viel — denn Du gehörst zu den Ersten, die PEPP
+                begleiten. Diese erste Ausgabe ist mein <strong>Dankeschön</strong> und
+                ein ehrlicher Blick hinter die Kulissen: was PEPP ist, woher die Idee
+                kommt, wer dahintersteht — und wo die Reise hingeht.
+              </p>
+            </td>
+          </tr>
+
+          <!-- ====== H2: ERSTMAL DANKE ====== -->
+          <tr>
+            <td style="padding:8px 40px 8px;">
+              <h2 class="nl-h2" style="margin:0 0 12px; font-family:'Fraunces',Georgia,serif; font-weight:600; font-size:24px; line-height:1.2; color:#2B2929;">
+                Erstmal: Danke.
+              </h2>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:0 40px 24px;">
+              <p style="margin:0; font-size:16px; line-height:1.7; color:#2B2929;">
+                Dass Du Deine E-Mail-Adresse eingetragen hast, ist kein Selbstläufer.
+                Es ist Vertrauen. Und ich nehme das ernst: kein Spam, kein
+                Schlagworte-Geschubse, kein Bevormunden. Stattdessen gibt es hier
+                Geschichten, Einblicke und ehrliche Worte — direkt von mir, der Person,
+                die PEPP gerade baut.
+              </p>
+            </td>
+          </tr>
+
+          <!-- ====== CALLOUT (coral-soft Kasten) ====== -->
+          <tr>
+            <td style="padding:8px 40px 32px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="nl-coral" style="background-color:#FFF1EC; border-left:4px solid #EB7556; border-radius:14px;">
+                <tr>
+                  <td style="padding:24px 28px; font-family:'Fraunces',Georgia,serif; font-size:19px; line-height:1.45; font-weight:500; color:#2B2929;">
+                    PEPP übernimmt die monatliche Dienstplanung für Dein Team — fair,
+                    rechtskonform und so einfach, dass Du wieder Zeit für Dein Geschäft hast.
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- ====== H2: WAS PEPP IST ====== -->
+          <tr>
+            <td style="padding:0 40px 8px;">
+              <h2 class="nl-h2" style="margin:0 0 12px; font-family:'Fraunces',Georgia,serif; font-weight:600; font-size:24px; line-height:1.2; color:#2B2929;">
+                Was PEPP eigentlich ist.
+              </h2>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:0 40px 24px;">
+              <p style="margin:0 0 16px; font-size:16px; line-height:1.7; color:#2B2929;">
+                PEPP schreibt den monatlichen Dienstplan für Dein Team —
+                <strong>automatisch</strong>. In vier Durchläufen entsteht ein kompletter
+                Monat: Regel-Schichten zuerst, dann Joker-Tage für Flexibilität, danach die
+                Notfall-Reserve. Was sonst Stunden oder Tage kostet, passiert mit einem Klick.
+              </p>
+              <p style="margin:0; font-size:16px; line-height:1.7; color:#2B2929;">
+                Dabei hält PEPP im Hintergrund alles, was Du sonst im Kopf behalten musstest:
+                Minijob-Grenzen, Überstunden-Konten, Urlaubssperren, bezahlt-oder-nicht,
+                Wochenenden fair verteilt. Alles EFZG-konform. Du als Chef/in stimmst nur
+                noch zu — und das Team sieht seine Dienste sofort auf dem Handy.
+              </p>
+            </td>
+          </tr>
+
+          <!-- ====== STAT-REIHE ====== -->
+          <tr>
+            <td style="padding:8px 32px 32px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <!-- Stat 1 -->
+                  <td width="33.33%" align="center" class="nl-stat-td" style="padding:0 6px;">
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#FFFFFF; border:1px solid #ECE8E5; border-radius:20px;">
+                      <tr>
+                        <td align="center" style="padding:24px 8px;">
+                          <p style="margin:0 0 8px; font-family:'Fraunces',Georgia,serif; font-weight:600; font-size:44px; line-height:1; color:#EB7556;">1</p>
+                          <p style="margin:0; font-size:13px; line-height:1.4; color:#5c5856;">Monat Planung, automatisch</p>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                  <!-- Stat 2 -->
+                  <td width="33.33%" align="center" class="nl-stat-td" style="padding:0 6px;">
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#FFFFFF; border:1px solid #ECE8E5; border-radius:20px;">
+                      <tr>
+                        <td align="center" style="padding:24px 8px;">
+                          <p style="margin:0 0 8px; font-family:'Fraunces',Georgia,serif; font-weight:600; font-size:44px; line-height:1; color:#EB7556;">4</p>
+                          <p style="margin:0; font-size:13px; line-height:1.4; color:#5c5856;">Durchläufe für einen fairen Plan</p>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                  <!-- Stat 3 -->
+                  <td width="33.33%" align="center" class="nl-stat-td" style="padding:0 6px;">
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#FFFFFF; border:1px solid #ECE8E5; border-radius:20px;">
+                      <tr>
+                        <td align="center" style="padding:24px 8px;">
+                          <p style="margin:0 0 8px; font-family:'Fraunces',Georgia,serif; font-weight:600; font-size:44px; line-height:1; color:#EB7556;">0</p>
+                          <p style="margin:0; font-size:13px; line-height:1.4; color:#5c5856;">Planungs-Chaos am Monatsende</p>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- ====== H2: WOHER DIE IDEE ====== -->
+          <tr>
+            <td style="padding:0 40px 8px;">
+              <h2 class="nl-h2" style="margin:0 0 12px; font-family:'Fraunces',Georgia,serif; font-weight:600; font-size:24px; line-height:1.2; color:#2B2929;">
+                Wo die Idee herkommt.
+              </h2>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:0 40px 16px;">
+              <p style="margin:0; font-size:16px; line-height:1.7; color:#2B2929;">
+                Ich durfte selbst erleben, wie anstrengend und zeitaufwendig eine
+                Personalplanung sein kann. Wochenenden, die mit Schichten gefüllt
+                waren statt mit Erholung. Urlaubs-Wünsche, die irgendwo untergingen.
+                Überstunden, die keiner im Blick hatte. Ein Monat Planung kostete mich
+                Tage, nicht Stunden.
+              </p>
+            </td>
+          </tr>
+
+          <!-- ====== PULLQUOTE ====== -->
+          <tr>
+            <td style="padding:16px 40px 32px;" align="center">
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="width:100%;">
+                <tr>
+                  <td align="center" style="padding-bottom:16px;">
+                    <div style="width:48px; height:3px; background-color:#EB7556; border-radius:999px; line-height:0; font-size:0;">&nbsp;</div>
+                  </td>
+                </tr>
+                <tr>
+                  <td align="center" style="font-family:'Fraunces',Georgia,serif; font-style:italic; font-weight:500; font-size:22px; line-height:1.35; color:#EB7556; padding:0 16px;">
+                    „Ich wollte diesen ganzen Aufwand am liebsten verschwinden lassen."
+                  </td>
+                </tr>
+                <tr>
+                  <td align="center" style="padding-top:16px;">
+                    <div style="width:48px; height:3px; background-color:#EB7556; border-radius:999px; line-height:0; font-size:0;">&nbsp;</div>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- ====== H2: WER ICH BIN ====== -->
+          <tr>
+            <td style="padding:0 40px 8px;">
+              <h2 class="nl-h2" style="margin:0 0 16px; font-family:'Fraunces',Georgia,serif; font-weight:600; font-size:24px; line-height:1.2; color:#2B2929;">
+                Wer ich bin.
+              </h2>
+            </td>
+          </tr>
+
+          <!-- ====== PORTRAIT-CARD ====== -->
+          <tr>
+            <td style="padding:0 40px 32px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="nl-card nl-coral" style="background-color:#FFFBE0; border-radius:20px;">
+                <tr>
+                  <!-- Porträt -->
+                  <td width="140" align="center" valign="top" class="nl-portrait-img" style="padding:24px 12px;">
+                    <img src="https://pepp-landing.netlify.app/portrait.webp"
+                         alt="Inett Pees, Gründerin von PEPP"
+                         width="110"
+                         style="display:block; width:110px; height:110px; max-width:110px; border-radius:50%; object-fit:cover; border:1px solid #ECE8E5; box-shadow:0 10px 30px rgba(43,41,41,0.08); border:0;" />
+                  </td>
+                  <!-- Text -->
+                  <td valign="middle" class="nl-portrait-txt" style="padding:24px 24px 24px 8px;">
+                    <p style="margin:0 0 8px; font-size:11px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#EB7556;">
+                      Über mich
+                    </p>
+                    <p style="margin:0 0 12px; font-size:15px; line-height:1.6; color:#2B2929;">
+                      Ich bin <strong>Inett Pees</strong>, Gründerin von PEPP. Was als
+                      persönliche Frustration begann, ist heute meine Mission: eine Planung,
+                      die fair ist — damit am Ende des Tages alle zufrieden nach Hause gehen.
+                    </p>
+                    <p style="margin:0; font-size:14px; line-height:1.5;">
+                      Schreib mir: <a href="mailto:kontakt@pepp-pep.de" style="color:#EB7556; font-weight:600; text-decoration:none;">kontakt@pepp-pep.de</a>
+                    </p>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- ====== H2: WO DIE REISE HINGEHT ====== -->
+          <tr>
+            <td style="padding:0 40px 16px;">
+              <h2 class="nl-h2" style="margin:0 0 16px; font-family:'Fraunces',Georgia,serif; font-weight:600; font-size:24px; line-height:1.2; color:#2B2929;">
+                Wo die Reise hingeht.
+              </h2>
+              <p style="margin:0 0 8px; font-size:16px; line-height:1.7; color:#2B2929;">
+                PEPP ist noch jung — und genau das ist die Chance. Du gehörst zu den
+                Ersten, die es formen. So sieht der Weg aus, der vor uns liegt:
+              </p>
+            </td>
+          </tr>
+
+          <!-- ====== ROADMAP STEP 01 ====== -->
+          <tr>
+            <td style="padding:8px 40px 12px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#FFFFFF; border:1px solid #ECE8E5; border-radius:20px;">
+                <tr>
+                  <td style="padding:20px 28px;">
+                    <p style="margin:0 0 6px; font-family:'Fraunces',Georgia,serif; font-weight:600; font-size:28px; line-height:1; color:#EB7556;">01</p>
+                    <p style="margin:0 0 6px; font-family:'Fraunces',Georgia,serif; font-weight:600; font-size:18px; line-height:1.2; color:#2B2929;">Der Pilot</p>
+                    <p style="margin:0; font-size:14px; line-height:1.55; color:#5c5856;">
+                      Mit wenigen Einzelhandels-Teams teste ich PEPP im echten Alltag. Du bist auf dieser Liste — also gehörst Du dazu.
+                    </p>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- ====== ROADMAP STEP 02 ====== -->
+          <tr>
+            <td style="padding:0 40px 12px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#FFFFFF; border:1px solid #ECE8E5; border-radius:20px;">
+                <tr>
+                  <td style="padding:20px 28px;">
+                    <p style="margin:0 0 6px; font-family:'Fraunces',Georgia,serif; font-weight:600; font-size:28px; line-height:1; color:#EB7556;">02</p>
+                    <p style="margin:0 0 6px; font-family:'Fraunces',Georgia,serif; font-weight:600; font-size:18px; line-height:1.2; color:#2B2929;">Mitgestalten</p>
+                    <p style="margin:0; font-size:14px; line-height:1.55; color:#5c5856;">
+                      Was Dich an der Planung nervt, formt PEPP. Deine Rückmeldung entscheidet, was als Nächstes entsteht.
+                    </p>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- ====== ROADMAP STEP 03 ====== -->
+          <tr>
+            <td style="padding:0 40px 32px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#FFFFFF; border:1px solid #ECE8E5; border-radius:20px;">
+                <tr>
+                  <td style="padding:20px 28px;">
+                    <p style="margin:0 0 6px; font-family:'Fraunces',Georgia,serif; font-weight:600; font-size:28px; line-height:1; color:#EB7556;">03</p>
+                    <p style="margin:0 0 6px; font-family:'Fraunces',Georgia,serif; font-weight:600; font-size:18px; line-height:1.2; color:#2B2929;">Die Vision</p>
+                    <p style="margin:0; font-size:14px; line-height:1.55; color:#5c5856;">
+                      Dass Planung irgendwann einfach da ist — fair für alle, im Hintergrund, ganz ohne Aufwand.
+                    </p>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- ====== CTA-BLOCK ====== -->
+          <tr>
+            <td style="padding:8px 40px 32px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="nl-coral" style="background-color:#FFF1EC; border-radius:20px;">
+                <tr>
+                  <td align="center" style="padding:32px 24px;">
+                    <p style="margin:0 0 8px; font-family:'Fraunces',Georgia,serif; font-weight:500; font-size:20px; line-height:1.3; color:#2B2929;">
+                      Was nervt Dich am meisten an Deiner Dienstplanung?
+                    </p>
+                    <p style="margin:0 0 20px; font-size:13px; color:#5c5856;">
+                      Antwort einfach auf diese Mail — ich lese alles selbst.
+                    </p>
+                    <!-- CTA-Button -->
+                    <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center">
+                      <tr>
+                        <td align="center" class="nl-cta-btn" style="background-color:#EB7556; border-radius:999px; box-shadow:0 6px 18px rgba(235,117,86,0.32);">
+                          <a href="https://pepp-landing.netlify.app/index.html#kontakt"
+                             style="display:inline-block; padding:14px 32px; font-family:'DM Sans',sans-serif; font-size:15px; font-weight:700; color:#FFFFFF; text-decoration:none;">
+                            Auf der Warteliste bleiben →
+                          </a>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- ====== SIGN-OFF ====== -->
+          <tr>
+            <td style="padding:0 40px 40px;">
+              <p style="margin:0 0 4px; font-size:15px; line-height:1.6; color:#2B2929;">Bald mehr von mir. Liebe Grüße,</p>
+              <p style="margin:0; font-family:'Fraunces',Georgia,serif; font-size:20px; font-weight:500; color:#2B2929;">
+                <strong>Inett</strong> · PEPP
+              </p>
+            </td>
+          </tr>
+
+        </table>
+        <!-- ====== /MAIN CARD ====== -->
+
+        <!-- ====== FOOTER ====== -->
+        <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px; max-width:600px;">
+          <tr>
+            <td align="center" style="padding:24px 40px 8px;">
+              <img src="https://pepp-landing.netlify.app/logo.webp"
+                   alt="PEPP"
+                   width="90"
+                   style="display:block; width:90px; max-width:90px; height:auto; opacity:0.85; filter:brightness(1.05); border:0;" />
+            </td>
+          </tr>
+          <tr>
+            <td align="center" style="padding:8px 40px 4px;">
+              <p style="margin:0; font-size:13px; color:#5c5856;">
+                Personalplanung für den Einzelhandel.
+              </p>
+            </td>
+          </tr>
+          <tr>
+            <td align="center" style="padding:6px 40px 24px;">
+              <p style="margin:0; font-size:11px; line-height:1.6; color:#8a8584;">
+                Du erhältst diese Mail, weil Du auf der PEPP-Warteliste stehst.<br />
+                <a href="https://pepp-landing.netlify.app/datenschutz.html" style="color:#8a8584; text-decoration:underline;">Datenschutz</a>
+                &nbsp;·&nbsp;
+                <a href="https://pepp-landing.netlify.app/impressum.html" style="color:#8a8584; text-decoration:underline;">Impressum</a>
+                &nbsp;·&nbsp;
+                <a href="{{$unsubscribe}}" style="color:#8a8584; text-decoration:underline;">Abmelden</a>
+              </p>
+            </td>
+          </tr>
+          <tr>
+            <td align="center" style="padding:0 40px 32px;">
+              <p style="margin:0; font-size:11px; color:#8a8584;">
+                © 2026 PEPP · Made by Inett Pees
+              </p>
+            </td>
+          </tr>
+        </table>
+
+      </td>
+    </tr>
+  </table>
+
+</body>
+</html>
