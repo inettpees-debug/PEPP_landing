@@ -300,6 +300,9 @@ h1, h2, h3, h4, h5, h6,
   width: auto;
   max-width: 100%;
   display: block;
+  /* Stabiles Seitenverhältnis verhindert Layout-Shift beim Laden. */
+  aspect-ratio: 1692 / 438;
+  object-fit: contain;
 }
 /* Footer logo sits on dark — coral still reads well, slight brightness bump */
 .logo-footer {
@@ -619,6 +622,12 @@ h1, h2, h3, h4, h5, h6,
   justify-self: center;
   box-shadow: var(--shadow-md);
   border: 1px solid var(--color-border);
+  transition: transform var(--dur) var(--ease),
+              box-shadow var(--dur) var(--ease);
+}
+.about-photo:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: var(--shadow-lg);
 }
 .about-bio {
   font-size: var(--text-sub);
