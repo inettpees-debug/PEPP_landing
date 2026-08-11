@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="de" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Willkommen bei PEPP — Du bist dabei.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet" />
+
+  <!-- ====== DARK MODE: PEPP-Branding ist auf HELL optimiert ======
+       Drei-Schichten-Verteidigung (s. ausgabe-01.html für Details). -->
+  <meta name="color-scheme" content="light" />
+  <meta name="supported-color-schemes" content="light" />
+  <style type="text/css">
+    html, body { color-scheme: light; }
+    @media (prefers-color-scheme: dark) {
+      body      { background-color: #FFFBE0 !important; color: #2B2929 !important; }
+      .nl-page  { background-color: #FFFBE0 !important; }
+      .nl-card  { background-color: #FFFFFF !important; }
+      .nl-coral { background-color: #FFF1EC !important; }
+    }
+
+    /* ====== RESPONSIVE (Handy ≤ 600px) ======
+       Direkt-Kind-Selektor trifft nur die Inhalts-Zellen der Karte,
+       nicht verschachtelte Boxen. Seitenränder 40px → 22px. */
+    @media (max-width: 600px) {
+      .nl-shell { width: 100% !important; max-width: 100% !important; }
+      table.nl-card > tbody > tr > td {
+        padding-left: 22px !important;
+        padding-right: 22px !important;
+      }
+      .nl-h1 { font-size: 24px !important; line-height: 1.15 !important; }
+      .nl-cta-btn { width: 100% !important; box-sizing: border-box !important; }
+      .nl-cta-btn a { display: block !important; width: auto !important; }
+    }
+  </style>
+</head>
+
+<body style="margin:0; padding:0; background-color:#FFFBE0; font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; color:#2B2929; -webkit-font-smoothing:antialiased;">
+
+  <!-- Vorschau-Text -->
+  <div style="display:none; max-height:0; overflow:hidden; mso-hide:all;">
+    Danke, dass Du PEPP von Anfang an begleitest — ich melde mich bald persönlich bei Dir.
+  </div>
+
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="nl-page" style="background-color:#FFFBE0;">
+    <tr>
+      <td align="center" style="padding:32px 16px;">
+
+        <!-- ====== MAIN CARD ====== -->
+        <table role="presentation" width="560" cellpadding="0" cellspacing="0" border="0" class="nl-card nl-shell" style="width:560px; max-width:560px; background-color:#FFFFFF; border-radius:20px; box-shadow:0 20px 50px rgba(43,41,41,0.12); overflow:hidden;">
+
+          <!-- Logo-Kopf -->
+          <tr>
+            <td align="center" style="padding:36px 40px 8px;">
+              <img src="https://pepp-landing.netlify.app/logo.webp"
+                   alt="PEPP"
+                   width="140"
+                   style="display:block; width:140px; max-width:100%; height:auto; border:0;" />
+            </td>
+          </tr>
+
+          <!-- Eyebrow -->
+          <tr>
+            <td style="padding:24px 40px 8px;">
+              <p style="margin:0; font-size:12px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#EB7556;">
+                Willkommen
+              </p>
+            </td>
+          </tr>
+
+          <!-- Headline -->
+          <tr>
+            <td style="padding:0 40px 24px;">
+              <h1 class="nl-h1" style="margin:0; font-family:'Fraunces',Georgia,'Times New Roman',serif; font-weight:600; font-size:30px; line-height:1.1; letter-spacing:-0.015em; color:#2B2929;">
+                Du bist dabei!
+              </h1>
+            </td>
+          </tr>
+
+          <!-- Body -->
+          <tr>
+            <td style="padding:0 40px 20px;">
+              <p style="margin:0 0 16px; font-size:16px; line-height:1.7; color:#2B2929;">
+                Hallo {{$name}},
+              </p>
+              <p style="margin:0 0 16px; font-size:16px; line-height:1.7; color:#2B2929;">
+                schön, dass Du PEPP von Anfang an begleiten möchtest. Diese Mail ist nur ein
+                kurzes <strong>Danke</strong> für Dein Vertrauen, und das Versprechen, dass ich mich
+                bald persönlich bei Dir melde.
+              </p>
+              <p style="margin:0; font-size:16px; line-height:1.7; color:#2B2929;">
+                Deine erste richtige <strong>PEPP-talk</strong>-Ausgabe folgt in Kürze mit der Geschichte hinter PEPP und einem Blick auf das, was kommt.
+
+                Falls Du jetzt schon mehr sehen willst:  <a href="https://pepp-landing.netlify.app/blog">PEPP-talk</a> gibt es auch auf unserer Website!
+               
+              </p>
+            </td>
+          </tr>
+
+          <!-- Callout -->
+          <tr>
+            <td style="padding:8px 40px 28px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="nl-coral" style="background-color:#FFF1EC; border-left:4px solid #EB7556; border-radius:14px;">
+                <tr>
+                  <td style="padding:20px 24px; font-family:'Fraunces',Georgia,serif; font-size:18px; line-height:1.45; font-weight:500; color:#2B2929;">
+                    Personalplanung für den Einzelhandel.
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- CTA -->
+          <tr>
+            <td align="center" style="padding:0 40px 32px;">
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center">
+                <tr>
+                  <td align="center" class="nl-cta-btn" style="background-color:#EB7556; border-radius:999px; box-shadow:0 6px 18px rgba(235,117,86,0.32);">
+                    <a href="https://pepp-landing.netlify.app/index.html"
+                       style="display:inline-block; padding:14px 32px; font-family:'DM Sans',sans-serif; font-size:15px; font-weight:700; color:#FFFFFF; text-decoration:none;">
+                       Mehr über PEPP erfahren →
+                    </a>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Sign-off -->
+          <tr>
+            <td style="padding:0 40px 40px;">
+              <p style="margin:0 0 4px; font-size:15px; line-height:1.6; color:#2B2929;">Liebe Grüße,</p>
+              <p style="margin:0; font-family:'Fraunces',Georgia,serif; font-size:20px; font-weight:500; color:#2B2929;">
+                <strong>Inett</strong> · PEPP
+              </p>
+              <p style="margin:8px 0 0; font-size:13px;">
+                <a href="mailto:kontakt@pepp-pep.de" style="color:#EB7556; font-weight:600; text-decoration:none;">kontakt@pepp-pep.de</a>
+              </p>
+            </td>
+          </tr>
+
+        </table>
+        <!-- ====== /MAIN CARD ====== -->
+
+        <!-- Footer -->
+        <table role="presentation" width="560" cellpadding="0" cellspacing="0" border="0" style="width:560px; max-width:560px;">
+          <tr>
+            <td align="center" style="padding:24px 40px;">
+              <p style="margin:0; font-size:11px; line-height:1.6; color:#8a8584;">
+                Du erhältst diese Mail, weil Du Dich auf der PEPP-Warteliste eingetragen hast.<br />
+                <a href="https://pepp-landing.netlify.app/datenschutz.html" style="color:#8a8584; text-decoration:underline;">Datenschutz</a>
+                &nbsp;·&nbsp;
+                <a href="https://pepp-landing.netlify.app/impressum.html" style="color:#8a8584; text-decoration:underline;">Impressum</a>
+                &nbsp;·&nbsp;
+                <a href="{{$unsubscribe}}" style="color:#8a8584; text-decoration:underline;">Abmelden</a>
+              </p>
+            </td>
+          </tr>
+        </table>
+
+      </td>
+    </tr>
+  </table>
+
+</body>
+</html>
