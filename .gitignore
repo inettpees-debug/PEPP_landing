@@ -1,0 +1,5 @@
+# macOS
+.DS_Store
+
+# Local working/handoff docs — not part of the deployed site
+Handoff_*.md
