@@ -125,24 +125,37 @@
         return;
       }
 
-      // First, look up meta in manifest (for title/date/excerpt/reading time)
+      // First, look up meta in manifest (title/date/excerpt/reading time + source)
       fetch("posts/manifest.json", { cache: "no-cache" })
         .then(function (r) { if (!r.ok) throw new Error("manifest HTTP " + r.status); return r.json(); })
         .then(function (posts) {
           var meta = (posts || []).find(function (p) { return p.slug === slug; });
-          // Then fetch the markdown body
-          return fetch("posts/" + slug + ".md", { cache: "no-cache" })
+          // Content source: meta.source (e.g. "newsletter/ausgabe-01.html") —
+          // a single HTML file shared by MailerLite AND the blog. Falls back
+          // to the legacy Markdown file for older posts.
+          var source = (meta && meta.source) || ("posts/" + slug + ".md");
+          var isHtml = source.slice(-5).toLowerCase() === ".html";
+          return fetch(source, { cache: "no-cache" })
             .then(function (r) {
-              if (!r.ok) throw new Error("post HTTP " + r.status);
+              if (!r.ok) throw new Error("post HTTP " + r.status + " für " + source);
               return r.text();
             })
-            .then(function (md) {
-              // Use meta if present, else parse frontmatter from md
-              var fm = parseFrontmatter(md);
-              var title = (meta && meta.title) || fm.title || slug;
-              var date = (meta && meta.date) || fm.date;
-              var excerpt = (meta && meta.excerpt) || fm.excerpt;
-              var readingTime = meta && meta.readingTime;
+            .then(function (text) {
+              // Metadata comes from the manifest. For legacy .md posts that
+              // have no manifest entry yet, fall back to frontmatter.
+              var title, date, excerpt, readingTime;
+              if (isHtml) {
+                title = (meta && meta.title) || slug;
+                date = meta && meta.date;
+                excerpt = meta && meta.excerpt;
+                readingTime = meta && meta.readingTime;
+              } else {
+                var fm = parseFrontmatter(text);
+                title = (meta && meta.title) || fm.title || slug;
+                date = (meta && meta.date) || fm.date;
+                excerpt = (meta && meta.excerpt) || fm.excerpt;
+                readingTime = meta && meta.readingTime;
+              }
 
               document.title = title + " — PEPP-talk";
 
@@ -154,11 +167,13 @@
 
               titleEl.textContent = title;
 
-              // Render markdown (marked.js loaded above)
-              if (typeof window.marked === "undefined") {
-                bodyEl.innerHTML = '<p><em>Markdown-Renderer konnte nicht geladen werden.</em></p><pre>' + escapeHtml(stripFrontmatter(md)) + '</pre>';
+              // Render body
+              if (isHtml) {
+                renderNewsletterHtml(text);
+              } else if (typeof window.marked === "undefined") {
+                bodyEl.innerHTML = '<p><em>Markdown-Renderer konnte nicht geladen werden.</em></p><pre>' + escapeHtml(stripFrontmatter(text)) + '</pre>';
               } else {
-                bodyEl.innerHTML = window.marked.parse(stripFrontmatter(md));
+                bodyEl.innerHTML = window.marked.parse(stripFrontmatter(text));
               }
 
               // Update meta description
@@ -172,6 +187,24 @@
           console.error("[PEPP-talk] post load failed:", err);
           renderError("Der Beitrag konnte nicht geladen werden. Vielleicht wurde er verschoben.");
         });
+
+      // Render a newsletter HTML file: extract the .nl-shell content card
+      // (the white 600px card — excludes the cream wrapper, the hidden
+      // preview text, and the unsubscribe footer) and inject it. All styling
+      // is inline in the email, so it renders on-brand as-is; the responsive
+      // rules live in style.css under .post-body .nl-shell.
+      function renderNewsletterHtml(html) {
+        var doc = new DOMParser().parseFromString(html, "text/html");
+        var card = doc.querySelector("table.nl-shell");
+        if (!card) {
+          bodyEl.innerHTML = '<p><em>Der Newsletter-Inhalt konnte nicht gefunden werden ' +
+            '(keine <code>table.nl-shell</code> in der Quelldatei).</em></p>';
+          return;
+        }
+        bodyEl.innerHTML = "";
+        // importNode: the parsed card belongs to a different document.
+        bodyEl.appendChild(document.importNode(card, true));
+      }
 
       function renderError(msg) {
         titleEl.textContent = "Hoppla";

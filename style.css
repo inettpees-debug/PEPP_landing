@@ -948,6 +948,62 @@ h1, h2, h3, h4, h5, h6,
 .post-body img { border-radius: var(--radius); margin: 1.6em 0; }
 
 /* =========================================================
+   PULLED NEWSLETTER EMAIL (.nl-shell) — Single-Source HTML
+   post.html injects a newsletter's table.nl-shell directly
+   (dieselbe HTML-Datei wie in MailerLite). Alle Farben und
+   Typography stehen inline in der Mail und gelten unverändert.
+   Diese Rules ergänzen nur: (a) Zentrierung der 600px-Karte
+   und (b) das responsive Verhalten — die @media-Regeln der
+   Mail stehen in deren <head> und reisen nicht mit dem
+   extrahierten Knoten mit, daher hier gespiegelt (scoped
+   unter .post-body). Inline-Styles haben Vorrang; !important
+   nur dort, wo die Mail es auf Handy ebenfalls überschreibt.
+   ========================================================= */
+
+/* Die 600px weiße Inhalts-Karte, zentriert in der Lese-Spalte */
+.post-body .nl-shell {
+  width: 100% !important;
+  max-width: 600px;
+  margin: 0 auto;
+  border-radius: 20px;
+}
+/* Mail-Bilder sind inline gestylt; die Blog-Defaults für
+   .post-body img (margin + border-radius) hier neutralisieren.
+   Wo die Mail inline Werte setzt (z. B. rundes Porträt), gewinnt das. */
+.post-body .nl-shell img { margin: 0; border-radius: 0; }
+
+/* Responsive — Spiegel der @media (max-width: 600px) aus der Mail */
+@media (max-width: 600px) {
+  .post-body .nl-shell { max-width: 100% !important; }
+  /* Direkt-Kind-Zellen der Karte: Seiten-Padding 40px → 22px */
+  .post-body table.nl-shell > tbody > tr > td {
+    padding-left: 22px !important;
+    padding-right: 22px !important;
+  }
+  .post-body .nl-h1 { font-size: 25px !important; line-height: 1.15 !important; }
+  .post-body .nl-h2 { font-size: 21px !important; }
+  /* Stat-Reihe: 3 Spalten → untereinander stapeln */
+  .post-body .nl-stat-td {
+    display: block !important;
+    width: 100% !important;
+    padding: 0 0 12px 0 !important;
+  }
+  .post-body .nl-stat-td:last-child { padding-bottom: 0 !important; }
+  /* Porträt-Karte: Bild + Text → untereinander stapeln */
+  .post-body .nl-portrait-img,
+  .post-body .nl-portrait-txt {
+    display: block !important;
+    width: 100% !important;
+  }
+  .post-body .nl-portrait-img { padding: 20px 0 4px 0 !important; }
+  .post-body .nl-portrait-txt { padding: 0 0 20px 0 !important; text-align: center !important; }
+  .post-body .nl-portrait-txt p { text-align: center !important; }
+  /* CTA-Button volle Breite */
+  .post-body .nl-cta-btn { width: 100% !important; box-sizing: border-box !important; }
+  .post-body .nl-cta-btn a { display: block !important; width: auto !important; }
+}
+
+/* =========================================================
    PEPP-TALK — RICH NEWSLETTER COMPONENTS (.nl-*)
    Token-driven brand components for the newsletter-style
    blog posts. Use only semantic tokens (Layer 2), never
