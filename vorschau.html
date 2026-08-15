@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vorschau — So sieht PEPP aus — PEPP-talk</title>
+  <meta name="description" content="Bild-Vorschau: Ansichten aus der PEPP-App — Planung, Wünsche, Design-Vorlagen und Team-Ansichten. Echte Screens, anonymisierte Demo-Daten." />
+  <meta name="theme-color" content="#EB7556" />
+
+  <meta property="og:title" content="Vorschau — So sieht PEPP aus" />
+  <meta property="og:description" content="Ansichten aus der PEPP-App: Planung, Wünsche, Design-Vorlagen und Team-Ansichten." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="de_DE" />
+  <meta property="og:image" content="assets/screenshots/admin.webp" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Favicon: inline SVG, coral sparkles mark -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23EB7556' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z'/%3E%3C/svg%3E" />
+</head>
+<body class="blog-page vorschau-page">
+
+  <!-- ============ HEADER / NAV ============ -->
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a href="index.html" class="wordmark" aria-label="PEPP — Startseite">
+        <img class="logo" src="logo.webp" alt="PEPP" loading="eager" decoding="async">
+      </a>
+
+      <nav class="nav-links" aria-label="Hauptnavigation">
+        <a href="index.html#funktionen">Funktionen</a>
+        <a href="index.html#ablauf">Ablauf</a>
+        <a href="index.html#ueber-mich">Über mich</a>
+        <a href="blog.html">PEPP-talk</a>
+        <a href="vorschau.html" aria-current="page">Vorschau</a>
+        <a href="index.html#kontakt">Kontakt</a>
+      </nav>
+
+      <a href="index.html#kontakt" class="btn btn-primary nav-cta">Warteliste</a>
+
+      <button class="nav-toggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobile-nav">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation" hidden>
+      <a href="index.html#funktionen">Funktionen</a>
+      <a href="index.html#ablauf">Ablauf</a>
+      <a href="index.html#ueber-mich">Über mich</a>
+      <a href="blog.html">PEPP-talk</a>
+      <a href="vorschau.html" aria-current="page">Vorschau</a>
+      <a href="index.html#kontakt">Kontakt</a>
+      <a href="index.html#kontakt" class="btn btn-primary mobile-nav-cta">Warteliste</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============ VORSCHAU HERO ============ -->
+    <section class="blog-hero">
+      <div class="container reveal">
+        <p class="eyebrow">PEPP-talk · Vorschau</p>
+        <h1 class="blog-title">So sieht <span class="hl">PEPP</span> von innen aus.</h1>
+        <p class="blog-lead">
+          Echte Ansichten aus der App — vom Login bis zum fertigen Plan.
+          Alle Daten sind Demo-Daten: anonymisiert und erfunden. Zum Vergrößern
+          einfach auf ein Bild klicken.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ GALERIE ============ -->
+    <section class="vorschau-galerie">
+      <div class="container">
+
+        <!-- Gruppe 1: Anmelden -->
+        <div class="shot-group reveal">
+          <h2 class="shot-group-title">Anmelden &amp; ankommen</h2>
+          <div class="gallery-grid">
+            <figure class="shot-card">
+              <button class="shot-img" type="button" aria-label="Login-Ansicht vergrößern">
+                <img src="assets/screenshots/login.webp" alt="PEPP-Anmeldeseite mit E-Mail-Feld und Passwort-vergessen-Link" width="2000" height="1250" loading="lazy" decoding="async">
+              </button>
+              <figcaption class="shot-caption">
+                <strong>Der Login.</strong> Eine Seite für alle: Chefin und Team.
+                Keine Pins, keine Zettel — wer eingeladen ist, loggt sich mit
+                seiner E-Mail ein und landet direkt in seiner Ansicht.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- Gruppe 2: Für die Chefin -->
+        <div class="shot-group reveal">
+          <h2 class="shot-group-title">Für die Chefin</h2>
+          <div class="gallery-grid">
+            <figure class="shot-card">
+              <button class="shot-img" type="button" aria-label="Chef-Dashboard vergrößern">
+                <img src="assets/screenshots/chefin_uebersicht.webp" alt="Chef-Dashboard mit Kennzahlen zu Anfragen, Wünschen und Team" width="2000" height="1250" loading="lazy" decoding="async">
+              </button>
+              <figcaption class="shot-caption">
+                <strong>Das Dashboard.</strong> Offene Anfragen, eingegangene
+                Wünsche, Team-Größe — alles auf einen Blick, statt in drei
+                Programmen zu suchen.
+              </figcaption>
+            </figure>
+            <figure class="shot-card">
+              <button class="shot-img" type="button" aria-label="Design-Ansicht vergrößern">
+                <img src="assets/screenshots/chefin_design.webp" alt="Design-Ansicht mit Vorlagen-Galerie und Farbauswahl" width="2000" height="1250" loading="lazy" decoding="async">
+              </button>
+              <figcaption class="shot-caption">
+                <strong>Design per Vorlage.</strong> Jede Firma kann PEPP in
+                ihren Farben einrichten — Vorlage wählen, anpassen, fertig.
+                Das ganze Team sieht das Firmen-Design.
+              </figcaption>
+            </figure>
+            <figure class="shot-card">
+              <button class="shot-img" type="button" aria-label="Design-Vorschau vergrößern">
+                <img src="assets/screenshots/chefin_design_vorschau.webp" alt="Live-Vorschau des gewählten Designs mit Beispielplan" width="2000" height="1250" loading="lazy" decoding="async">
+              </button>
+              <figcaption class="shot-caption">
+                <strong>Live-Vorschau.</strong> Beim Einrichten sieht die Chefin
+                sofort, wie Buttons und Plan in den neuen Farben aussehen —
+                bevor sie speichert.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- Gruppe 3: Die Planung -->
+        <div class="shot-group reveal">
+          <h2 class="shot-group-title">Die Planung</h2>
+          <div class="gallery-grid">
+            <figure class="shot-card">
+              <button class="shot-img" type="button" aria-label="Planungs-Cockpit vergrößern">
+                <img src="assets/screenshots/admin.webp" alt="Planungs-Cockpit mit fertigem Monatsplan für das Team" width="2000" height="1250" loading="lazy" decoding="async">
+              </button>
+              <figcaption class="shot-caption">
+                <strong>Der fertige Plan.</strong> Das Cockpit zeigt den
+                Monatsplan für das ganze Team — Wünsche, Feiertage und
+                Schichten in einer Übersicht.
+              </figcaption>
+            </figure>
+            <figure class="shot-card">
+              <button class="shot-img" type="button" aria-label="Plan bearbeiten vergrößern">
+                <img src="assets/screenshots/admin_plan_bearbeiten.webp" alt="Bearbeitungs-Ansicht des Plans mit Schicht-Auswahl pro Tag" width="2000" height="1250" loading="lazy" decoding="async">
+              </button>
+              <figcaption class="shot-caption">
+                <strong>Nachjustieren.</strong> Der Vorschlag vom Algorithmus
+                ist der Anfang: Per Klick lässt sich jede Schicht anpassen,
+                bevor der Plan veröffentlicht wird.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- Gruppe 4: Für das Team -->
+        <div class="shot-group reveal">
+          <h2 class="shot-group-title">Für das Team</h2>
+          <div class="gallery-grid">
+            <figure class="shot-card">
+              <button class="shot-img" type="button" aria-label="Mein Plan vergrößern">
+                <img src="assets/screenshots/persoenlicher_plan_august.webp" alt="Persönlicher Monatsplan eines Teammitglieds" width="2000" height="1250" loading="lazy" decoding="async">
+              </button>
+              <figcaption class="shot-caption">
+                <strong>„Mein Plan".</strong> Jedes Teammitglied sieht nur seine
+                eigenen Dienste — verständlich, aktuell, ohne Screenshots in
+                der Familien-Gruppe.
+              </figcaption>
+            </figure>
+            <figure class="shot-card">
+              <button class="shot-img" type="button" aria-label="Wunsch eintragen vergrößern">
+                <img src="assets/screenshots/wuensche_frei.webp" alt="Wunsch-Formular für freie Tage mit Uhrzeiten" width="2000" height="1250" loading="lazy" decoding="async">
+              </button>
+              <figcaption class="shot-caption">
+                <strong>Frei wünschen.</strong> Urlaub, Arzttermin oder halber
+                Tag — mit Uhrzeiten eintragen. PEPP erkennt automatisch,
+                ob der Tag bezahlt wird.
+              </figcaption>
+            </figure>
+            <figure class="shot-card">
+              <button class="shot-img" type="button" aria-label="Arbeitswunsch vergrößern">
+                <img src="assets/screenshots/wuensche_arbeit.webp" alt="Formular für Arbeitswünsche" width="2000" height="1250" loading="lazy" decoding="async">
+              </button>
+              <figcaption class="shot-caption">
+                <strong>Arbeit wünschen.</strong> Wer lieber arbeiten möchte,
+                statt frei zu haben, trägt das einfach ein — die Planung
+                berücksichtigt beide Richtungen.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- Gruppe 5: Mitnehmen -->
+        <div class="shot-group reveal">
+          <h2 class="shot-group-title">Mitnehmen &amp; teilen</h2>
+          <div class="gallery-grid">
+            <figure class="shot-card">
+              <button class="shot-img" type="button" aria-label="Excel-Export vergrößern">
+                <img src="assets/screenshots/persoenlicher_plan_excel.webp" alt="Export des persönlichen Plans als Excel-Datei" width="2000" height="1250" loading="lazy" decoding="async">
+              </button>
+              <figcaption class="shot-caption">
+                <strong>Export für die Hosentasche.</strong> Der eigene Plan
+                lässt sich als PDF oder Excel speichern — für offline, zum
+                Aushängen oder Vorzeigen.
+              </figcaption>
+            </figure>
+            <figure class="shot-card">
+              <button class="shot-img" type="button" aria-label="PDF-Export vergrößern">
+                <img src="assets/screenshots/persoenlicher_plan_pdf.webp" alt="Export des persönlichen Plans als PDF" width="2000" height="1250" loading="lazy" decoding="async">
+              </button>
+              <figcaption class="shot-caption">
+                <strong>PDF mit einem Klick.</strong> Gleiche Daten, sauber
+                formatiert — so bleibt der Plan auch ausgedruckt lesbar.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- Gruppe 6: Auch nachts -->
+        <div class="shot-group reveal">
+          <h2 class="shot-group-title">Auch nachts wach</h2>
+          <div class="gallery-grid">
+            <figure class="shot-card">
+              <button class="shot-img" type="button" aria-label="Darkmode-Ansicht vergrößern">
+                <img src="assets/screenshots/darkmode.webp" alt="PEPP im dunklen Design" width="2000" height="1250" loading="lazy" decoding="async">
+              </button>
+              <figcaption class="shot-caption">
+                <strong>Dunkel, wenn Du willst.</strong> PEPP gibt es auch im
+                Darkmode — für alle, die ihren Plan eher abends auf dem Sofa
+                checken.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <p class="vorschau-footer-note reveal">
+          Neugierig geworden? Alle Ansichten stammen aus der laufenden
+          Demo — <a href="index.html#kontakt" class="inline-link">auf der Warteliste</a>
+          kannst Du PEPP selbst ausprobieren.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ LIGHTBOX ============ -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Bild-Großansicht">
+    <button class="lightbox-close" type="button" aria-label="Schließen">&times;</button>
+    <button class="lightbox-nav lightbox-prev" type="button" aria-label="Vorheriges Bild">&#8592;</button>
+    <figure class="lightbox-figure">
+      <img src="" alt="" decoding="async">
+      <figcaption class="lightbox-caption"></figcaption>
+    </figure>
+    <button class="lightbox-nav lightbox-next" type="button" aria-label="Nächstes Bild">&#8594;</button>
+  </div>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="#top" class="wordmark wordmark-footer" aria-label="PEPP — nach oben">
+        <img class="logo logo-footer" src="logo.webp" alt="PEPP" loading="lazy" decoding="async">
+      </a>
+      <p class="footer-tagline">Personalplanung für den Einzelhandel.</p>
+      <div class="footer-meta">
+        <span>&copy; <span id="year">2026</span> PEPP</span>
+        <a href="datenschutz.html" class="inline-link">Datenschutz</a>
+        <a href="impressum.html" class="inline-link">Impressum</a>
+        <span class="footer-made">Made by <span class="hl">Inett Pees</span></span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // Footer year
+      var yearEl = document.getElementById("year");
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      // Mobile nav toggle (reused from index/blog)
+      var navToggle = document.querySelector(".nav-toggle");
+      var mobileNav = document.getElementById("mobile-nav");
+      if (navToggle && mobileNav) {
+        navToggle.addEventListener("click", function () {
+          var open = navToggle.getAttribute("aria-expanded") === "true";
+          navToggle.setAttribute("aria-expanded", open ? "false" : "true");
+          mobileNav.hidden = open;
+          if (!open) mobileNav.setAttribute("data-open", "true");
+          else mobileNav.removeAttribute("data-open");
+        });
+        mobileNav.querySelectorAll("a").forEach(function (link) {
+          link.addEventListener("click", function () {
+            navToggle.setAttribute("aria-expanded", "false");
+            mobileNav.hidden = true;
+            mobileNav.removeAttribute("data-open");
+          });
+        });
+      }
+
+      // Scroll reveal
+      var revealEls = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add("is-visible"); io.unobserve(e.target); }
+          });
+        }, { threshold: 0.12 });
+        revealEls.forEach(function (el) { io.observe(el); });
+      } else {
+        revealEls.forEach(function (el) { el.classList.add("is-visible"); });
+      }
+
+      // ---------- Lightbox ----------
+      var box = document.getElementById("lightbox");
+      var boxImg = box ? box.querySelector("img") : null;
+      var boxCap = box ? box.querySelector(".lightbox-caption") : null;
+      var triggers = Array.prototype.slice.call(document.querySelectorAll(".shot-img"));
+      var idx = -1;
+
+      function show(i) {
+        if (!triggers.length) return;
+        idx = (i + triggers.length) % triggers.length;
+        var img = triggers[idx].querySelector("img");
+        var cap = triggers[idx].closest(".shot-card").querySelector(".shot-caption");
+        boxImg.src = img.src;
+        boxImg.alt = img.alt;
+        boxCap.textContent = cap ? cap.textContent.replace(/\s+/g, " ").trim() : "";
+        box.hidden = false;
+        document.body.style.overflow = "hidden";
+        box.querySelector(".lightbox-close").focus();
+      }
+      function close() {
+        box.hidden = true;
+        document.body.style.overflow = "";
+        if (triggers[idx]) triggers[idx].focus();
+      }
+
+      triggers.forEach(function (t, i) {
+        t.addEventListener("click", function () { show(i); });
+      });
+      if (box) {
+        box.addEventListener("click", function (e) {
+          if (e.target === box || e.target.classList.contains("lightbox-figure")) close();
+        });
+        box.querySelector(".lightbox-close").addEventListener("click", close);
+        box.querySelector(".lightbox-prev").addEventListener("click", function (e) { e.stopPropagation(); show(idx - 1); });
+        box.querySelector(".lightbox-next").addEventListener("click", function (e) { e.stopPropagation(); show(idx + 1); });
+        document.addEventListener("keydown", function (e) {
+          if (box.hidden) return;
+          if (e.key === "Escape") close();
+          else if (e.key === "ArrowLeft") show(idx - 1);
+          else if (e.key === "ArrowRight") show(idx + 1);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
