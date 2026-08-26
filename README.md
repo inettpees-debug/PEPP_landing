@@ -292,7 +292,7 @@ werden — sag Bescheid, dann mache ich das.
 
 ## 5. Was diese Seite **nicht** tut
 
-- Sie berührt die PEPP-App (`admin.html`, `chefin.html`,
+- Sie berührt die PEPP-App (`admin.html`, `geschaeftsfuehrung.html`,
   `persoenlicher_plan.html` …) nicht — komplett getrennt.
 - Sie schreibt nichts in Supabase oder deine Datenbank.
 - Sie löst keines der offenen Security-Themen aus dem Handoff

@@ -41,7 +41,7 @@ einem Klick.
 Dabei hält PEPP im Hintergrund alles, was Du sonst im Kopf behalten
 musstest: Minijob-Grenzen, Überstunden-Konten, Urlaubssperren,
 bezahlt-oder-nicht, Wochenenden fair verteilt. Alles EFZG-konform.
-Du als Chef/in stimmst nur noch zu — und das Team sieht seine Dienste
+Du als Geschäftsführung stimmst nur noch zu — und das Team sieht seine Dienste
 sofort auf dem Handy.
 
 <div class="nl-stats">
